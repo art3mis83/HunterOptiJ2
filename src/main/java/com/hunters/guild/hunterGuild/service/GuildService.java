@@ -78,6 +78,10 @@ public class GuildService {
                 .toList();
     }
 
+    private boolean isItTrue(){
+        return true;
+    }
+
     @Override
     public int hashCode() {
         return super.hashCode();
