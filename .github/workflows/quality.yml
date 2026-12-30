@@ -107,11 +107,12 @@ jobs:
           if i:
               sev = collections.Counter(x["severity"] for x in i["issues"])
               print("**%d problèmes ouverts** : %s\n" % (i["total"], ", ".join("%s %d" % kv for kv in sev.most_common())))
-              print("| Sévérité | Fichier | Ligne | Règle |\n|---|---|---|---|")
-              for x in i["issues"][:10]:
-                  print("| %s | %s | %s | %s |" % (x["severity"], x["component"].split(":", 1)[-1], x.get("line", "-"), x["rule"]))
-              if i["total"] > 10:
-                  print("\nLa liste complète est dans l'artefact « sonar-rapports ».")
+              print("| Règle | Occurrences | Exemple |\n|---|---|---|")
+              for rule, n in collections.Counter(x["rule"] for x in i["issues"]).most_common(5):
+                  ex = next(x for x in i["issues"] if x["rule"] == rule)
+                  loc = ex["component"].split(":", 1)[-1] if ":" in ex["component"] else "(projet)"
+                  print("| %s | %d | %s : %s |" % (rule, n, loc.split("/")[-1], ex["message"][:70].replace("|", "/")))
+              print("\nLa liste complète (fichier, ligne, règle) est dans l'artefact « sonar-rapports ».")
           PY
 
       - name: Conserver les rapports Sonar (14 jours)
@@ -123,7 +124,3 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
       # -----------------------------------------------------------------------------
-
-      - name: DEBUG relire le résumé (test uniquement)
-        if: always()
-        run: cat "$GITHUB_STEP_SUMMARY"
