@@ -6,7 +6,7 @@
 name: Qualité
 
 on:                                   # DÉCISION 1 : quand le job se lance-t-il ?
-  pull_request
+  push
 
 jobs:
   qualite:
@@ -30,7 +30,7 @@ jobs:
       - name: Configurer SonarQube (profil Guilde, jeton, gate)
         id: sonar
         env:
-          SONAR_ADMIN_PASSWORD: ${{SONAR_ADMIN_PASSWORD}}   # DÉCISION 4 : quel nom de secret ? (le mot de passe ne s'écrit jamais ici)
+          SONAR_ADMIN_PASSWORD: ${{secrets.SONAR_ADMIN_PASSWORD}}   # DÉCISION 4 : quel nom de secret ? (le mot de passe ne s'écrit jamais ici)
           MAX_VIOLATIONS: "100"
         run: |
           OUT=$(cd sonar && ./setup-sonar.sh "$SONAR_ADMIN_PASSWORD")
