@@ -75,7 +75,7 @@ jobs:
           curl -s -u "$SONAR_TOKEN:" "$API/measures/component?component=guild-ci&metricKeys=violations,coverage,duplicated_lines_density" -o sonar-report/measures.json
           curl -s -u "$SONAR_TOKEN:" "$API/qualitygates/project_status?projectKey=guild-ci" -o sonar-report/gate.json
           curl -s -u "$SONAR_TOKEN:" "$API/issues/search?componentKeys=guild-ci&resolved=false&ps=500" -o sonar-report/issues.json
-          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, collections
           def load(p):
               try:
