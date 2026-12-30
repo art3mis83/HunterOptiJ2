@@ -5,7 +5,7 @@
 # Demandez à une IA d'écrire le fichier final avec vos décisions : c'est la syntaxe qu'elle maîtrise, pas vous.
 name: Qualité
 
-on:                                   # DÉCISION 1 : quand le job se lance-t-il ? add secret
+on:                                   # DÉCISION 1 : quand le job se lance-t-il ?
   pull_request
 
 jobs:
